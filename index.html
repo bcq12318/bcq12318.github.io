@@ -90,7 +90,7 @@ footer{border-top:1px solid var(--line);margin-top:4vh;padding:28px 0 48px;color
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
 .pc{display:flex;flex-direction:column;gap:2px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;color:var(--ink)}.pc span{font-size:.82rem;color:var(--acc)}.pc b{font-family:"Noto Serif SC","Songti SC",serif;font-size:1.1rem}.pc small{color:var(--mute)}.pc:hover{background:var(--hi)}.pc.nx{text-align:right;align-items:flex-end}
 @media (max-width:860px){.dw{grid-template-columns:1fr;gap:20px}.side{position:static}.pn{grid-template-columns:1fr}}
-.fig{margin:0 0 26px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.fig img{display:block;width:100%;height:auto}.fig figcaption{padding:10px 16px;font-size:.88rem;color:var(--mute);border-top:1px solid var(--line)}
+.fig{margin:0 0 26px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.fig img{display:block;width:100%;height:auto}.fig.zh img{width:auto;max-width:100%;max-height:min(520px,65vh);margin:0 auto;object-fit:contain}.fig figcaption{padding:10px 16px;font-size:.88rem;color:var(--mute);border-top:1px solid var(--line)}
 .card{border-left:3px solid var(--acc);padding:2px 0 2px 20px;margin:0 0 26px}.card h3{margin:0 0 4px;font-size:1.15rem;color:var(--acc)}.card p{margin:0}
 .sty{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--mute)}.sw{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}.sty em{font-style:normal;margin-left:6px}
 .pri{background:var(--acc);color:#12281c;padding:10px 24px;font-weight:600}.detail .pri:hover{background:#eef3cf}
@@ -263,7 +263,7 @@ $('#ds').textContent=g(i,'k');$('#dt').textContent=g(i,'n');
 const R=[['iType',`<dd>${g(i,'kd')}</dd>`],['iRole',g(i,'ro')&&`<dd>${g(i,'ro')}</dd>`],['iTime',g(i,'tm')&&`<dd>${g(i,'tm')}</dd>`],['iKw',`<dd class="tg">${g(i,'t').map(t=>`<span class="chip">${t}</span>`).join('')}</dd>`]];
 $('#di').innerHTML=R.filter(r=>r[1]).map(([k,v])=>`<div><dt>${u(k)}</dt>${v}</div>`).join('');
 const l=$('#dl');l.style.display=p.u?'':'none';if(p.u){l.href=p.u;l.textContent=u('open')+g(i,'lt')+' ↗'}
-$('#df').innerHTML=[[p.id,'alt','cap'],[p.i2,'alt2','cap2']].filter(f=>f[0]&&IMG[f[0]]).map(([k,a,c])=>`<figure class="fig rv${(k==='gaac'||k==='whu')?' pt':''}"><img src="${IMG[k]}" alt="${g(i,a)}"><figcaption>${g(i,c)}</figcaption></figure>`).join('');
+$('#df').innerHTML=[[p.id,'alt','cap'],[p.i2,'alt2','cap2']].filter(f=>f[0]&&IMG[f[0]]).map(([k,a,c])=>`<figure class="fig rv${(k==='gaac'||k==='whu')?' pt':''}${k==='zhihu'?' zh':''}"><img src="${IMG[k]}" alt="${g(i,a)}"><figcaption>${g(i,c)}</figcaption></figure>`).join('');
 $('#dc').innerHTML=[[L[0],'a'],[L[1],'b'],[L[2],'r']].filter(x=>g(i,x[1])).map(([h,x])=>`<div class="card rv"><h3>${u(h)}</h3><p>${g(i,x)}</p></div>`).join('')+(p.v?`<p class="sty rv">${(p.pal||[]).map(x=>`<span class="sw" style="background:${x}"></span>`).join('')}<em>${g(i,'v')}</em></p>`:'');
 const[a,b]=NB(i);$('#pn').innerHTML=[[a,'pvl'],[b,'nxl']].map(([j,k],n)=>`<button class="pc${n?' nx':''}" data-j="${j}"><span>${n?u(k)+' →':'← '+u(k)}</span><b>${g(j,'n')}</b><small>${g(j,'kd')}</small></button>`).join('');
 D.querySelectorAll('.rv').forEach((e,k)=>{e.classList.remove('in');e.style.setProperty('--d',k<6?(.3+k*.07)+'s':'0s');io.observe(e)})}

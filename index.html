@@ -10,7 +10,7 @@
 :root{--bg:#f5f8e6;--surf:#fbfcf1;--ink:#16301f;--mute:#4a5f4d;--line:#cbd8aa;--acc:#2c5a3a;--hi:#dfe98c;--cur:#1f4d33;--g1:rgba(223,233,140,.55);--g2:rgba(120,165,125,.28);--g3:rgba(44,90,58,.14);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b14;--surf:#142419;--ink:#e8eed0;--mute:#a7b79c;--line:#2b4332;--acc:#d6e67e;--hi:#34502a;--cur:#d6e67e;--g1:rgba(44,90,58,.55);--g2:rgba(214,230,126,.1);--g3:rgba(31,74,49,.5);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f1b14;--surf:#142419;--ink:#e8eed0;--mute:#a7b79c;--line:#2b4332;--acc:#d6e67e;--hi:#34502a;--cur:#d6e67e;--g1:rgba(44,90,58,.55);--g2:rgba(214,230,126,.1);--g3:rgba(31,74,49,.5);color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}section[id]{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
@@ -20,8 +20,13 @@ button{font:inherit;color:inherit}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .ni{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-weight:700;font-family:"Noto Serif SC","Songti SC",serif}.brand small{margin-left:10px;font:400 .85rem/1 "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--mute)}
+.navlinks{display:flex;align-items:center;gap:20px;margin-left:auto;margin-right:12px}
+.navlinks a{position:relative;padding:4px 0;color:var(--mute);font-size:.92rem;text-decoration:none;white-space:nowrap;transition:color .2s}
+.navlinks a:hover{color:var(--acc)}
+.navlinks a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.navlinks a:hover::after{transform:scaleX(1)}
 .ct{margin-top:7vh}.ct p{margin:0 0 12px}
-@media (max-width:560px){.brand small{display:none}}
+@media (max-width:560px){.brand small{display:none}.ni{flex-wrap:wrap;padding:8px 14px;gap:8px}.ctl{order:2;gap:6px}.seg button{padding:4px 9px}.navlinks{order:3;width:100%;justify-content:center;gap:22px;margin:0;padding-top:3px}.navlinks a{font-size:.9rem}html{scroll-padding-top:calc(102px + env(safe-area-inset-top,0px))}section[id]{scroll-margin-top:calc(102px + env(safe-area-inset-top,0px))}}
 .ctl{display:flex;gap:10px;align-items:center}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{background:none;border:0;padding:4px 14px;cursor:pointer;color:var(--mute)}
@@ -92,6 +97,7 @@ footer{border-top:1px solid var(--line);margin-top:4vh;padding:28px 0 48px;color
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="nav"><div class="ni"><span class="brand"><span data-u="name"></span> <small data-u="aff"></small></span>
+<div class="navlinks" aria-label="页面导航"><a href="#projects" data-u="navProjects"></a><a href="#competitions" data-u="navCompetitions"></a><a href="#contact" data-u="navContact"></a></div>
 <div class="ctl"><div class="seg" role="group" aria-label="Language"><button data-l="zh" aria-pressed="true">简体</button><button data-l="tw" aria-pressed="false">繁體</button><button data-l="en" aria-pressed="false">EN</button></div><button class="ic" id="th" aria-label="切换明暗主题">◐</button></div></div></nav>
 <main>
 <section class="hero">
@@ -99,12 +105,17 @@ footer{border-top:1px solid var(--line);margin-top:4vh;padding:28px 0 48px;color
 <p class="lead" data-u="lead"></p>
 <div class="pil"><div><h3>解决</h3><p>它们想替谁省掉哪一步麻烦？</p></div><div><h3>做出</h3><p>现在已经能看到、能打开的是什么？</p></div><div><h3>探索</h3><p>还有哪些方向在继续往前走？</p></div></div>
 </section>
-<section aria-label="项目索引">
+<section id="projects" aria-label="项目索引">
 <div class="sh"><b>01</b><span>/</span><h2 data-u="secP"></h2></div>
 <div id="list"></div>
 </section>
+<section class="ct" id="competitions" aria-label="竞赛经历">
+<div class="sh"><b>02</b><span>/</span><h2 data-u="secComp"></h2></div>
+<div id="competition-list"></div>
+<p class="s" data-u="compIntro"></p>
+</section>
 <section class="ct" id="contact" aria-label="联系">
-<div class="sh"><b>02</b><span>/</span><h2 data-u="secC"></h2></div>
+<div class="sh"><b>03</b><span>/</span><h2 data-u="secC"></h2></div>
 <p class="s" data-u="cLead"></p>
 <p><a class="btn" href="mailto:d2024090151110@cityu.edu.mo">d2024090151110@cityu.edu.mo</a></p>
 <p class="s" data-u="cWho"></p>
@@ -150,8 +161,8 @@ r:"研究项目介绍页已公开；论文稿件采用 LNCS 英文格式，围�
 v:"浅灰白底、衬线标题与淡蓝细线，严谨克制。",pal:["#f9fafb","#1f2937","#4a7aa8"],u:"https://dtr-rag-introduction.bachuanqi7.chatgpt.site/",lt:"研究项目介绍页",alt:"DTR 研究项目介绍页截图",cap:"真实截图 · 研究项目介绍页",w:1440,h:900}];
 const $=s=>document.querySelector(s),D=$('#d');let cur=0;
 $('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r||e.target.closest('a'))return;open(+r.dataset.i,e.clientX||innerWidth/2,e.clientY||innerHeight/2)});
-const UI={zh:{title:"巴传奇 · 澳门城市大学",name:"巴传奇",aff:"澳门城市大学",h1a:"五个项目，",h1b:"一条索引。",lead:"我关注 AI、产品与工程。这里记录五个项目：它们要解决的问题、做出的东西，以及仍在探索的部分。",p1t:"解决",p1d:"它们想替谁省掉哪一步麻烦？",p2t:"做出",p2d:"现在已经能看到、能打开的是什么？",p3t:"探索",p3d:"还有哪些方向在继续往前走？",secP:"项目",secC:"联系",cLead:"项目、合作或交流，欢迎来信。",cWho:"巴传奇 · 澳门城市大学",foot:"© 2026 巴传奇 · 澳门城市大学 · 2026 年 10 月更新",back:"← 返回索引",prev:"← 上一个",next:"下一个 →",det:"查看详情",w1:"它是什么",w2:"为什么做",w3:"成果与当前状态",theme:"切换明暗主题",open:"打开"},
-en:{title:"Ba Chuanqi · City University of Macau",name:"Ba Chuanqi",aff:"City University of Macau",h1a:"Five projects,",h1b:"one index.",lead:"I focus on AI, product, and engineering. This page records five projects: the problems they address, what they produced, and the parts still being explored.",p1t:"Solve",p1d:"Whose hassle do they take away?",p2t:"Make",p2d:"What can be seen and opened today?",p3t:"Explore",p3d:"Which directions are still moving forward?",secP:"Projects",secC:"Contact",cLead:"Questions, collaboration, or just a chat — feel free to write.",cWho:"Ba Chuanqi · City University of Macau",foot:"© 2026 Ba Chuanqi · City University of Macau · Updated October 2026",back:"← Back to index",prev:"← Previous",next:"Next →",det:"View details",w1:"What it is",w2:"Why it exists",w3:"Results and status",theme:"Toggle light/dark theme",open:"Open "}};
+const UI={zh:{title:"巴传奇 · 澳门城市大学",name:"巴传奇",aff:"澳门城市大学",h1a:"五个项目，",h1b:"一条索引。",lead:"我关注 AI、产品与工程。这里记录五个项目：它们要解决的问题、做出的东西，以及仍在探索的部分。",p1t:"解决",p1d:"它们想替谁省掉哪一步麻烦？",p2t:"做出",p2d:"现在已经能看到、能打开的是什么？",p3t:"探索",p3d:"还有哪些方向在继续往前走？",secP:"项目",navProjects:"项目",navCompetitions:"竞赛经历",navContact:"联系",secComp:"竞赛经历",compIntro:"竞赛奖项与相关实践经历将在此展示。",secC:"联系",cLead:"项目、合作或交流，欢迎来信。",cWho:"巴传奇 · 澳门城市大学",foot:"© 2026 巴传奇 · 澳门城市大学 · 2026 年 10 月更新",back:"← 返回索引",prev:"← 上一个",next:"下一个 →",det:"查看详情",w1:"它是什么",w2:"为什么做",w3:"成果与当前状态",theme:"切换明暗主题",open:"打开"},
+en:{title:"Ba Chuanqi · City University of Macau",name:"Ba Chuanqi",aff:"City University of Macau",h1a:"Five projects,",h1b:"one index.",lead:"I focus on AI, product, and engineering. This page records five projects: the problems they address, what they produced, and the parts still being explored.",p1t:"Solve",p1d:"Whose hassle do they take away?",p2t:"Make",p2d:"What can be seen and opened today?",p3t:"Explore",p3d:"Which directions are still moving forward?",secP:"Projects",navProjects:"Projects",navCompetitions:"Competitions",navContact:"Contact",secComp:"Competitions",compIntro:"Competition awards and related experience will be listed here.",secC:"Contact",cLead:"Questions, collaboration, or just a chat — feel free to write.",cWho:"Ba Chuanqi · City University of Macau",foot:"© 2026 Ba Chuanqi · City University of Macau · Updated October 2026",back:"← Back to index",prev:"← Previous",next:"Next →",det:"View details",w1:"What it is",w2:"Why it exists",w3:"Results and status",theme:"Toggle light/dark theme",open:"Open "}};
 const EN=[
 {n:"TinyGPT",kd:"AI knowledge base",s:"Turns local documents into a knowledge workspace you can search and question.",k:"Local AI knowledge base and chat workspace",t:["Small Transformer","BM25 / RAG","Local-first","Model training","Intent routing"],
 a:"Built around a self-developed small Transformer model, connecting document import, retrieval indexing, model training, BM25/RAG, web-augmented Q&A, intent routing, and a web interface.",

@@ -232,7 +232,7 @@ $('#th').onclick=()=>{const r=document.documentElement,d=matchMedia('(prefers-co
 document.querySelectorAll('.dw>*').forEach((e,i)=>e.style.transitionDelay=(.4+i*.08)+'s');
 function fill(i){cur=i;const p=P[i];$('#dt').textContent=g(i,'n');$('#ds').textContent=g(i,'k');
 $('#dg').innerHTML=g(i,'t').map(t=>`<span class="chip">${t}</span>`).join('');
-$('#df').innerHTML=`<img src="${IMG[p.id]}" alt="${g(i,'alt')}" width="${p.w}" height="${p.h}"><figcaption>${g(i,'cap')}</figcaption>`;
+$('#df').innerHTML=p.id==="agentguard"?`<img src="${IMG.agentguard}" alt="${g(i,'alt')}" width="1440" height="810"><figcaption>${g(i,'cap')}</figcaption><img src="${IMG["agentguard-cpu"]}" alt="AgentGuard CPU resource anomaly inspection interface, presentation slide 14" width="640" height="200"><figcaption>AgentGuard CPU resource anomaly inspection · Presentation slide 14</figcaption>`:`<img src="${IMG[p.id]}" alt="${g(i,'alt')}" width="${p.w}" height="${p.h}"><figcaption>${g(i,'cap')}</figcaption>`;
 $('#dc').innerHTML=[['w1','a'],['w2','b'],['w3','r']].map(([h,x])=>`<div class="card"><h3>${u(h)}</h3><p>${g(i,x)}</p></div>`).join('')+`<p class="sty">${p.pal.map(x=>`<span class="sw" style="background:${x}"></span>`).join('')}<em>${g(i,'v')}</em></p>`;
 const l=$('#dl');l.href=p.u;l.textContent=u('open')+g(i,'lt')+' ↗'}
 function open(i,x,y){D.style.setProperty('--ox',x+'px');D.style.setProperty('--oy',y+'px');fill(i);D.scrollTop=0;D.classList.add('open');D.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.body.classList.add('dt');$('#x').focus({preventScroll:true})}
